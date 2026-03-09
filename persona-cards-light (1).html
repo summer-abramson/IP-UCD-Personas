@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faces Behind the Findings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #F7F3EF;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      padding: 36px 16px 48px;
+      color: #2A1F1A;
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 36px; }
+    .header-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: #AAA;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      color: #2A1F1A;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      color: #888;
+      font-size: 13px;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 40px;
+      border: 1.5px solid #DDD;
+      background: white;
+      color: #888;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active { font-weight: 700; }
+
+    /* ── Card ── */
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      transition: box-shadow 0.4s, border-color 0.4s;
+    }
+
+    .card-header {
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .card-identity h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2A1F1A;
+    }
+    .card-identity .pronoun {
+      font-size: 13px;
+      font-weight: 400;
+      color: #666;
+      font-style: italic;
+    }
+    .card-identity .meta {
+      font-size: 13px;
+      color: #444;
+      margin-top: 4px;
+    }
+    .ip-badge-wrap { margin-left: auto; text-align: right; flex-shrink: 0; }
+    .ip-badge {
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      background: white;
+      display: inline-block;
+    }
+    .cips-label { font-size: 11px; color: #999; margin-top: 5px; }
+
+    /* Bar */
+    .bar-section { padding: 14px 28px 0; background: white; }
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #BBB;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+    .bar-labels span:nth-child(2) { color: #999; }
+    .bar-track { height: 8px; background: #EEE; border-radius: 8px; overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.6s ease, background 0.4s;
+    }
+
+    /* Body */
+    .card-body { padding: 22px 28px 30px; background: white; }
+
+    blockquote {
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.7;
+      border-left: 4px solid transparent;
+      transition: border-color 0.4s, background 0.4s;
+    }
+    .bio {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.75;
+      margin: 0 0 22px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .exp-list { list-style: none; margin-bottom: 22px; }
+    .exp-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .icebreaker {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1.5px dashed rgba(0,0,0,0.15);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .icebreaker p {
+      margin: 0;
+      font-size: 14px;
+      color: #444;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .stat-box {
+      background: #F7F3EF;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid #E8E2DC;
+    }
+    .stat-box .stat-icon { font-size: 15px; flex-shrink: 0; }
+    .stat-box p {
+      margin: 0;
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .nav-btn {
+      padding: 9px 22px;
+      border-radius: 40px;
+      border: 1.5px solid #CCC;
+      background: white;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: #999; color: #2A1F1A; }
+    .nav-count { font-size: 13px; color: #BBB; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-eyebrow">Research Personas</div>
+    <h1>Faces Behind the Findings</h1>
+    <p>Based on data from 279 GT undergraduates — UCD, Impostor Phenomenon &amp; Gender Diversity</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card" id="card">
+    <div class="card-header" id="card-header">
+      <div class="avatar" id="avatar"></div>
+      <div class="card-identity">
+        <h2 id="name-el"></h2>
+        <div class="meta" id="meta-el"></div>
+      </div>
+      <div class="ip-badge-wrap">
+        <div class="ip-badge" id="ip-badge"></div>
+        <div class="cips-label" id="cips-label"></div>
+      </div>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-labels">
+        <span>Low IP (40)</span>
+        <span>Impostor Phenomenon Score</span>
+        <span>Intense (80+)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <blockquote id="quote-el"></blockquote>
+      <p class="bio" id="bio-el"></p>
+
+      <div class="section-label" id="exp-label">Key Experiences</div>
+      <ul class="exp-list" id="exp-list"></ul>
+
+      <div class="icebreaker" id="icebreaker-box">
+        <div class="section-label" id="ice-label">🧊 Icebreaker Prompt</div>
+        <p id="ice-text"></p>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-icon">📊</span>
+        <p id="stat-el"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-nav">
+    <button class="nav-btn" id="prev-btn">← Prev</button>
+    <span class="nav-count" id="nav-count"></span>
+    <button class="nav-btn" id="next-btn">Next →</button>
+  </div>
+
+  <script>
+    const personas = [
+      {
+        name: "Diane", pronoun: "she/her", major: "Computational Media", year: "3rd Year",
+        emoji: "🎨", color: "#E8A598", accent: "#C4614A", bg: "#FDF6F4",
+        ipLevel: "Intense", ipScore: 74, ipBar: 92,
+        quote: "Sometimes I wonder if I even belong here — everyone else seems so much more technical than me.",
+        background: "Diane chose CM because she loves storytelling and design. She's passionate about making tech accessible but often feels out of place in coding-heavy group projects.",
+        experiences: [
+          "Feels confident in UCD & design courses but doubts herself in CS theory classes",
+          "Aware that CM has lower placement rates than CS — worries about job prospects",
+          "Sees the value of UCD highly (rates it 'very important') but still wonders if her skills are 'real' CS",
+          "Surrounded by more women than in CS, yet still struggles with belonging"
+        ],
+        icebreaker: "What's one project you're proud of — even if you almost talked yourself out of finishing it?",
+        stat: "Female CM students average IP score: 73.36 — the highest of any group studied."
+      },
+      {
+        name: "Marcus", pronoun: "he/him", major: "Computer Science", year: "3rd Year",
+        emoji: "💻", color: "#8FB8D8", accent: "#2B6CB0", bg: "#F4F8FD",
+        ipLevel: "Frequent", ipScore: 62, ipBar: 55,
+        quote: "I know the material, but every time there's a hard exam I feel like this is the one where everyone finds out I don't know what I'm doing.",
+        background: "Marcus is a solid mid-tier CS student who got into Georgia Tech on the strength of his math scores. He's never taken an HCI or UCD course and sees coding as the 'real' part of CS.",
+        experiences: [
+          "Rarely thinks about users — focuses on algorithm correctness",
+          "Hasn't taken any UCD courses; rated UCD 'moderately important'",
+          "Reports moderate IP, most acute during technical interviews",
+          "Part of the 74% male CS majority — social belonging is less of a daily stressor"
+        ],
+        icebreaker: "Describe a time you submitted something and immediately thought 'they're going to realize I guessed my way through this.'",
+        stat: "Male CS students average IP score: 61.51 — the lowest of any group in the study."
+      },
+      {
+        name: "Priya", pronoun: "she/her", major: "Computer Science", year: "2nd Year",
+        emoji: "⚙️", color: "#A8C5A0", accent: "#3A7D44", bg: "#F5FAF5",
+        ipLevel: "Frequent", ipScore: 65, ipBar: 63,
+        quote: "I got into the same program as everyone else, but some days I feel like I was the 'diversity pick.'",
+        background: "Priya is a high-performing CS sophomore. She's one of the 26% of women in her program and regularly navigates feeling visibly different in classrooms and study groups.",
+        experiences: [
+          "Academically strong but frequently minimizes her own achievements",
+          "No exposure to UCD yet — didn't know it was a field until surveyed",
+          "Finds the lack of female peers in CS to be an everyday stressor",
+          "Expressed strong interest in taking a UCD course after learning about it"
+        ],
+        icebreaker: "What's something you've accomplished in CS that you haven't let yourself fully celebrate yet?",
+        stat: "Female CS students average IP score: 64.86 — significantly higher than male CS peers."
+      },
+      {
+        name: "Jordan", pronoun: "they/them", major: "Computational Media", year: "4th Year",
+        emoji: "🌐", color: "#C3A8D1", accent: "#6B3FA0", bg: "#F9F5FD",
+        ipLevel: "Intense", ipScore: 78, ipBar: 88,
+        quote: "People ask if my degree is 'real CS' and I never know how to answer. I know I can do things they can't — but their question still gets to me.",
+        background: "Jordan is finishing their CM degree and has deep UCD experience (score: 9/9). They've led capstone projects centered on inclusive design but face anxiety about entering a job market that may not value their interdisciplinary skills.",
+        experiences: [
+          "Highest UCD familiarity — understands empathy-driven design deeply",
+          "Despite expertise, still reports intense IP — particularly around salary comparisons",
+          "CM median salary $85K vs CS $106K — a gap they're acutely aware of",
+          "Advocates loudly for UCD in CS but privately worries they 'sold themselves short'"
+        ],
+        icebreaker: "If you had to explain the value of your degree to a skeptical CS student in 60 seconds, what would you say?",
+        stat: "Students with a UCD score of 9/9 had the lowest mean IP score (59.38) — but the sample was small (n=29)."
+      },
+      {
+        name: "Kevin", pronoun: "he/him", major: "Computer Science", year: "3rd Year",
+        emoji: "🔬", color: "#F5C887", accent: "#C47B0E", bg: "#FDFAF3",
+        ipLevel: "Moderate", ipScore: 55, ipBar: 37,
+        quote: "I've heard of UCD but never took it seriously. After this survey, honestly — I'm kind of curious now.",
+        background: "Kevin is a CS student with high technical confidence and low UCD familiarity (score: 3). He came in thinking HCI was 'soft' but his open-ended survey responses revealed a growing curiosity about users.",
+        experiences: [
+          "Rated UCD 'moderately important' and is 'somewhat likely' to take a UCD course",
+          "Recognizes the value of user-focused thinking for employability after learning more",
+          "Low IP scores — belongs to the demographic with least impostor pressure in this study",
+          "Represents the majority of surveyed students: male, CS, no UCD background"
+        ],
+        icebreaker: "What's a product or app you use daily that you think was clearly NOT designed with the user in mind?",
+        stat: "90.9% of all students rated UCD as 'moderately' or 'very important' — even those with no UCD experience."
+      }
+    ];
+
+    function ipColor(level) {
+      if (level === "Intense")  return "#C4614A";
+      if (level === "Frequent") return "#C47B0E";
+      return "#3A7D44";
+    }
+
+    function hex2rgba(hex, alpha) {
+      const r = parseInt(hex.slice(1,3),16);
+      const g = parseInt(hex.slice(3,5),16);
+      const b = parseInt(hex.slice(5,7),16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    let active = 0;
+
+    function buildTabs() {
+      const container = document.getElementById('tabs');
+      container.innerHTML = '';
+      personas.forEach((p, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (i === active ? ' active' : '');
+        btn.innerHTML = `<span>${p.emoji}</span>${p.name}`;
+        if (i === active) {
+          btn.style.border = `2px solid ${p.accent}`;
+          btn.style.background = p.color;
+          btn.style.color = '#2A1F1A';
+        }
+        btn.addEventListener('click', () => { active = i; render(); });
+        container.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const p = personas[active];
+      const ipc = ipColor(p.ipLevel);
+
+      buildTabs();
+
+      // Card
+      const card = document.getElementById('card');
+      card.style.borderColor = p.color;
+      card.style.boxShadow = `0 8px 40px ${hex2rgba(p.color, 0.35)}`;
+      card.style.background = p.bg;
+
+      // Header
+      document.getElementById('card-header').style.background = p.color;
+
+      // Avatar
+      const av = document.getElementById('avatar');
+      av.textContent = p.emoji;
+      av.style.boxShadow = `0 4px 12px ${hex2rgba(p.accent, 0.2)}`;
+
+      // Name + meta
+      document.getElementById('name-el').innerHTML =
+        `${p.name} <span class="pronoun">(${p.pronoun})</span>`;
+      document.getElementById('meta-el').textContent = `${p.major} · ${p.year}`;
+
+      // IP badge
+      const badge = document.getElementById('ip-badge');
+      badge.textContent = `${p.ipLevel} IP`;
+      badge.style.color = ipc;
+      badge.style.borderColor = ipc;
+      document.getElementById('cips-label').textContent = `CIPS ≈ ${p.ipScore}`;
+
+      // Bar
+      const fill = document.getElementById('bar-fill');
+      fill.style.width = p.ipBar + '%';
+      fill.style.background = `linear-gradient(to right, ${p.color}, ${p.accent})`;
+
+      // Quote
+      const q = document.getElementById('quote-el');
+      q.textContent = `"${p.quote}"`;
+      q.style.borderLeftColor = p.accent;
+      q.style.background = p.bg;
+
+      // Bio
+      document.getElementById('bio-el').textContent = p.background;
+
+      // Exp label
+      document.getElementById('exp-label').style.color = p.accent;
+
+      // Experiences
+      const ul = document.getElementById('exp-list');
+      ul.innerHTML = '';
+      p.experiences.forEach(exp => {
+        const li = document.createElement('li');
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = p.accent;
+        li.appendChild(dot);
+        li.appendChild(document.createTextNode(exp));
+        ul.appendChild(li);
+      });
+
+      // Icebreaker
+      const icebox = document.getElementById('icebreaker-box');
+      icebox.style.background = hex2rgba(p.color, 0.35);
+      icebox.style.borderColor = hex2rgba(p.accent, 0.4);
+      document.getElementById('ice-label').style.color = p.accent;
+      document.getElementById('ice-text').textContent = p.icebreaker;
+
+      // Stat
+      document.getElementById('stat-el').textContent = p.stat;
+      document.querySelector('.stat-box').style.background = '#F7F3EF';
+
+      // Nav
+      document.getElementById('nav-count').textContent = `${active + 1} / ${personas.length}`;
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      active = (active - 1 + personas.length) % personas.length;
+      render();
+    });
+    document.getElementById('next-btn').addEventListener('click', () => {
+      active = (active + 1) % personas.length;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
